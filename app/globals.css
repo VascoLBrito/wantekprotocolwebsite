@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@tailwind utilities;
+
+@layer utilities {
+  .animate-dropdown {
+    @apply transition-all duration-300 ease-out transform opacity-0 -translate-y-4;
+    animation: slideDown 0.7s forwards;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-3rem);
+      z-index: -100;
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes spin-slow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(180deg);
+    }
+  }
+
+  @keyframes pulse-updown {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    25% {
+      transform: translateY(-6px);
+    }
+    40% {
+      transform: translateY(2px);
+    }
+    60% {
+      transform: translateY(-4px);
+    }
+    75% {
+      transform: translateY(1px);
+    }
+  }
+
+  .animate-updown {
+    animation: pulse-updown 1.5s infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 6s linear infinite;
+  }
+
+  .font-title {
+    font-family: var(--font-jetbrains), monospace !important;
+    text-transform: uppercase;
+    letter-spacing: 1px !important;
+  }
+  .font-body {
+    font-family: var(--font-ibmPlexSans), sans-serif !important;
+  }
+}
+
+:root {
+  /* Base */
+
+  --radius: 0.625rem;
+
+  /* Backgrounds claros */
+  --background: #ffffff;
+  --background75: #bfbfbf;
+  --background50: #808080;
+  --background25: #404040;
+
+  /* Extras */
+  --background2: #f3f6f8;
+  --background3: #ffffff;
+  --background4: #ffffff;
+
+  /* Texto/foreground */
+  --foreground: rgba(0, 0, 0, 0.8);
+
+  /* Cards & popovers */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Palete primária */
+  --primary: #193240;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(102, 188, 205, 0.7);
+  --secondary-foreground: #333333;
+
+  /* Muted */
+  --muted: #f3f6f8;
+  --muted-foreground: #64748b;
+
+  /* Accents */
+  --accent: #66bbcd;
+  --accent2: #316380;
+  --accenttext: #316380;
+  --accent-foreground: #0f172a;
+
+  /* Outros */
+  --destructive: #e11d48;
+  --border: #66bbcd;
+  --border2: #193240;
+  --input: #e2e8f0;
+  --ring: #94a3b8;
+
+  /* Charts */
+  --chart-1: #66bbcd;
+  --chart-2: #4c8fa7;
+  --chart-3: #316380;
+  --chart-4: #193240;
+  --chart-5: #000000;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #316380;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f6f8;
+  --sidebar-accent-foreground: #316380;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #66bbcd;
+}
+
+/* DARK MODE */
+.dark {
+  /* Base */
+  --primary: rgba(76, 143, 167, 0.8); /* tom mais escuro */
+  --radius: 0.625rem;
+
+  /* Backgrounds escuros */
+  --background: #000000;
+  --background75: #1a1a1a;
+  --background50: #333333;
+  --background25: #4d4d4d;
+
+  /* Extras */
+  --background2: #193240;
+  --background3: #142832;
+  --background4: #0e1c24;
+
+  /* Texto/foreground */
+  --foreground: rgba(255, 255, 255, 0.9);
+
+  /* Cards & popovers */
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+
+  /* Palete primária */
+  --primary-foreground: #000000;
+  --secondary: #222222;
+  --secondary-foreground: #f5f5f5;
+
+  /* Muted */
+  --muted: #333333;
+  --muted-foreground: #94a3b8;
+
+  /* Accents */
+  --accent: #4c8fa7;
+  --accent2: #193240;
+  --accenttext: #66bbcd;
+  --accent-foreground: #ffffff;
+
+  /* Outros */
+  --destructive: #f87171;
+  --border: #404040;
+  --input: #333333;
+  --ring: #4c8fa7;
+
+  /* Charts */
+  --chart-1: #4c8fa7;
+  --chart-2: #316380;
+  --chart-3: #193240;
+  --chart-4: #0d1a24;
+  --chart-5: #1a1a1a;
+
+  /* Sidebar */
+  --sidebar: #111111;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #4c8fa7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #193240;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #333333;
+  --sidebar-ring: #66bbcd;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-background: var(--background);
+  --color-background75: var(--background75);
+  --color-background50: var(--background50);
+  --color-background25: var(--background25);
+  --color-background2: var(--background2);
+  --color-background3: var(--background3);
+  --color-background4: var(--background4);
+  --color-foreground: var(--foreground);
+
+  /* Fontes */
+  --font-sans: var(--font-ibmPlexSans);
+  --font-mono: var(--font-jetbrains);
+
+  /* Sidebar */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  /* Outros */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  /* Accents */
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-accenttext: var(--accenttext);
+
+  /* Texto secundário */
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+
+  /* Secundário */
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+
+  /* Primário */
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* Popover & Card */
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* chart */
+
+  --color-chart-4: var(--chart-4);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+body {
+  font-family: var(--font-ibmPlexSans), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-jetbrains), monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px !important;
+}
+
+p,
+li,
+span,
+a {
+  font-family: var(--font-ibmPlexSans), sans-serif;
+}
